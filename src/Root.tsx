@@ -1,14 +1,15 @@
 import "./index.css";
 import { Composition } from "remotion";
-import { HelloWorld, myCompSchema } from "./HelloWorld";
-import { Logo, myCompSchema2 } from "./HelloWorld/Logo";
+import { ImageCarouselTest } from "./Compositions/ImageCarouselTest";
+
+import { AnimatedImageTest } from "./Compositions/AnimatedImageTest";
 
 // Each <Composition> is an entry in the sidebar!
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
+      {/* <Composition
         // You can take the "id" to render a video:
         // npx remotion render HelloWorld
         id="HelloWorld"
@@ -26,10 +27,10 @@ export const RemotionRoot: React.FC = () => {
           logoColor1: "#91EAE4",
           logoColor2: "#86A8E7",
         }}
-      />
+      /> */}
 
       {/* Mount any React component to make it show up in the sidebar and work on it individually! */}
-      <Composition
+      {/* <Composition
         id="OnlyLogo"
         component={Logo}
         durationInFrames={150}
@@ -41,6 +42,22 @@ export const RemotionRoot: React.FC = () => {
           logoColor1: "#91dAE2" as const,
           logoColor2: "#86A8E7" as const,
         }}
+      /> */}
+      <Composition
+        id="ImageCarouselTest"
+        component={ImageCarouselTest}
+        durationInFrames={70}
+        fps={25}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="AnimatedImageTest"
+        component={AnimatedImageTest}
+        durationInFrames={150}
+        fps={25}
+        width={1920}
+        height={1080}
       />
     </>
   );

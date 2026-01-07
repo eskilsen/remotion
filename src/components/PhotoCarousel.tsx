@@ -10,7 +10,7 @@ type AnimationStyle =
   | "From top"
   | "From bottom"
   | "None";
-type VerticalAlignmentStyle =
+export type VerticalAlignmentStyle =
   | "Top"
   | "Center-Top"
   | "Center"

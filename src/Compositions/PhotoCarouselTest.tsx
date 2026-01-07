@@ -5,7 +5,7 @@ export const PhotoCarouselTest = () => {
     <PhotoCarousel
       format={"4:5"}
       image="images/Photo_01.png"
-      backgroundColor="White"
+      backgroundColor="Burgundy"
     />
   );
 };

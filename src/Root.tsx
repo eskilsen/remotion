@@ -1,8 +1,7 @@
 import "./index.css";
 import { Composition } from "remotion";
 import { PhotoCarouselTest } from "./Compositions/PhotoCarouselTest";
-
-import { AnimatedImageTest } from "./Compositions/AnimatedImageTest";
+import { HeadlineSlideTest } from "./Compositions/HeadlineSlideTest";
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -18,12 +17,12 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
       <Composition
-        id="AnimatedImageTest"
-        component={AnimatedImageTest}
-        durationInFrames={150}
+        id="HeadlineSlideTest"
+        component={HeadlineSlideTest}
+        durationInFrames={80}
         fps={25}
-        width={1920}
-        height={1080}
+        width={1080}
+        height={1920}
       />
     </>
   );

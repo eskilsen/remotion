@@ -4,4 +4,5 @@ export const vgTheme = {
   white: "#faf6f6",
   transparent: "transparent",
   gray: "#686666",
+  red: "#DE0000",
 };

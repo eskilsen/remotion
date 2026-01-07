@@ -1,108 +1,129 @@
 import { useCurrentFrame, interpolate, Easing } from "remotion";
-import { AnimatedImage } from "./AnimatedImage";
+import { AnimatedImage, ImageAspectRatio } from "./AnimatedImage";
 
 type SingleImageSlideProps = {
   imagePath: string;
   type: "InStop" | "InHoldOut" | "StopOut";
   widthPercent?: number;
+  format: ImageAspectRatio;
 };
 
-export const SingleImageSlide: React.FC<SingleImageSlideProps> = ({
+export const SingleImageSlide = ({
   imagePath,
   type,
-  widthPercent = 70,
-}) => {
+  format,
+}: SingleImageSlideProps) => {
   const frame = useCurrentFrame();
-
-  const HOLD_START = type === "InStop" ? 19 : type === "InHoldOut" ? 17 : 8;
-  const HOLD_END = type === "InStop" ? 37 : type === "InHoldOut" ? 35 : 26;
-  const OUT_START =
-    type === "StopOut"
-      ? HOLD_END + 7
-      : type === "InHoldOut"
-        ? HOLD_END + 4
-        : HOLD_END + 1;
+  const HOLD_START = 26;
+  const HOLD_END = 35;
+  const OUT_START = HOLD_END + 5;
   const OUT_END = OUT_START + 20;
 
-  const GLOBAL_IN_POS = -2000;
-  const GLOBAL_OUT_POS = 2000;
+  // AVSTAND MELLOM BILDENE (startposisjoner)
+  const startPosition =
+    type === "StopOut" ? -3000 : type === "InHoldOut" ? -2500 : -2000;
+
+  const endPosition =
+    type === "StopOut" ? 2000 : type === "InHoldOut" ? 2500 : 3000;
 
   let translateY: number;
 
+  // AVSTAND I HOLD-POSISJON
   const stopPosition =
-    type === "InStop" ? 1220 : type === "InHoldOut" ? 0 : -1220;
+    type === "InStop" ? 1000 : type === "InHoldOut" ? 0 : -1000; // Denne endret jeg nå til å ikke være lik 1000 (eller -1000) hva er grunnen til at når det var likt så var forskjellene så store? tror det var snakk om minst 100px
 
   if (frame < HOLD_START) {
-    // INN-FASE
     translateY = interpolate(
       frame,
       [0, HOLD_START],
-      [GLOBAL_IN_POS, stopPosition],
+      [startPosition, stopPosition],
       {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
-        easing: Easing.bezier(0.4, 0, 0.4, 1),
+        easing: Easing.out(Easing.cubic),
       },
     );
   } else if (frame < OUT_START) {
-    // HOLD-FASE (inkluderer gapet)
     translateY = stopPosition;
   } else {
-    // UT-FASE
     translateY = interpolate(
       frame,
       [OUT_START, OUT_END],
-      [stopPosition, GLOBAL_OUT_POS],
+      [stopPosition, endPosition],
       {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
-        easing: Easing.bezier(0.4, 0, 0.4, 1),
+        easing: Easing.bezier(0.3, 0, 0.3, 1),
       },
     );
   }
 
-  const rotateX = interpolate(
-    translateY,
-    [GLOBAL_IN_POS, 0, GLOBAL_OUT_POS],
-    [-120, 0, 120],
-    {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    },
-  );
+  // VINKLING/ROTASJON
+
+  const maxPosition = Math.max(Math.abs(startPosition), Math.abs(endPosition));
+  const rotateX =
+    interpolate(
+      Math.abs(translateY),
+      [
+        0,
+        maxPosition * 0.15,
+        maxPosition * 0.35,
+        maxPosition * 0.55,
+        maxPosition,
+      ],
+      [0, 25, 50, 85, 120],
+      {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: Easing.sin,
+      },
+    ) * Math.sign(translateY);
 
   const scale = interpolate(
     Math.abs(translateY),
-    [0, GLOBAL_OUT_POS],
-    [0.9, 2],
+    [
+      0,
+      maxPosition * 0.15,
+      maxPosition * 0.35,
+      maxPosition * 0.55,
+      maxPosition * 0.75,
+      maxPosition,
+    ],
+    [0.75, 0.8, 0.9, 1.1, 1.15, 1.2],
+    {},
+  );
+
+  const blur = interpolate(
+    Math.abs(translateY),
+    [
+      0,
+      maxPosition * 0.15,
+      maxPosition * 0.35,
+      maxPosition * 0.55,
+      maxPosition * 0.75,
+      maxPosition,
+    ],
+    [0, 5, 10, 15, 20, 25],
     {
       extrapolateLeft: "clamp",
-      extrapolateRight: "extend",
+      extrapolateRight: "clamp",
+      easing: Easing.cubic,
     },
   );
 
   const translateZ = interpolate(
     Math.abs(translateY),
-    [0, GLOBAL_OUT_POS],
-    [0, -300],
+    [0, maxPosition],
+    [0, -500],
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-    },
-  );
-
-  const blur = interpolate(
-    Math.abs(translateY), // ← Absolutt avstand fra midten (0)
-    [0, 500, GLOBAL_OUT_POS], // 0 = skarp, 500+ = blur
-    [0, 5, 8], // 0px blur i midten, 3px ved 500px avstand, 8px langt unna
-    {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
+      easing: Easing.cubic,
     },
   );
 
   const zIndex = Math.round(
-    interpolate(Math.abs(translateY), [0, GLOBAL_OUT_POS], [100, 0], {
+    interpolate(Math.abs(translateY), [0, endPosition], [100, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     }),
@@ -125,8 +146,9 @@ export const SingleImageSlide: React.FC<SingleImageSlideProps> = ({
     >
       <AnimatedImage
         src={imagePath}
-        objectFit="contain"
-        style={{
+        format={format}
+        cssStyle={{
+          width: format === "4:5" ? "80%" : "100%",
           filter: `blur(${blur}px)`,
           transform: `
           translateY(${translateY}px) 
@@ -135,8 +157,6 @@ export const SingleImageSlide: React.FC<SingleImageSlideProps> = ({
           scale(${scale})
         `,
           transformStyle: "preserve-3d",
-          width: `${widthPercent}%`,
-          height: "100%",
         }}
       />
     </div>

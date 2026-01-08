@@ -1,54 +1,99 @@
-import { useCurrentFrame, interpolate, Easing } from "remotion";
+import { useCurrentFrame, interpolate, Easing, useVideoConfig } from "remotion";
 import { AnimatedImage } from "./AnimatedImage";
-import { ImageAspectRatio } from "../types/imageTypes";
+import {
+  ImageAlignment,
+  ImageAspectRatio,
+  ImageStyle,
+} from "../types/imageTypes";
+import { AnimationStyle } from "./PhotoCarousel";
 
 type SingleImageSlideProps = {
   imagePath: string;
   type: "InStop" | "InHoldOut" | "StopOut";
   widthPercent?: number;
   format: ImageAspectRatio;
+  imageStyle: ImageStyle;
+  credits?: string;
+  alignment: ImageAlignment;
+  animation: AnimationStyle;
+};
+
+// ✨ Helper function for animation config
+const getAnimationConfig = (animation: AnimationStyle) => {
+  const isVertical = animation === "From top" || animation === "From bottom";
+  const isHorizontal = animation === "From left" || animation === "From right";
+  const verticalMultiplier = animation === "From bottom" ? -1 : 1;
+  const horizontalMultiplier = animation === "From right" ? -0.7 : 0.7;
+
+  return {
+    isVertical,
+    isHorizontal,
+    verticalMultiplier,
+    horizontalMultiplier,
+  };
+};
+
+// ✨ Helper for position values
+const getPositionValues = (
+  type: "InStop" | "InHoldOut" | "StopOut",
+  multiplier: number,
+) => {
+  const baseStart =
+    type === "StopOut" ? -3000 : type === "InHoldOut" ? -2500 : -2000;
+  const baseEnd =
+    type === "StopOut" ? 2000 : type === "InHoldOut" ? 2500 : 3000;
+  const baseStop = type === "InStop" ? 1000 : type === "InHoldOut" ? 0 : -1000;
+
+  return {
+    start: multiplier * baseStart,
+    end: multiplier * baseEnd,
+    stop: multiplier * baseStop,
+  };
 };
 
 export const SingleImageSlide = ({
   imagePath,
   type,
   format,
+  animation,
+  alignment,
+  credits,
+  imageStyle,
 }: SingleImageSlideProps) => {
   const frame = useCurrentFrame();
-  const HOLD_START = 26;
-  const HOLD_END = 35;
-  const OUT_START = HOLD_END + 5;
-  const OUT_END = OUT_START + 20;
+  const { durationInFrames } = useVideoConfig();
 
-  const startPosition =
-    type === "StopOut" ? -3000 : type === "InHoldOut" ? -2500 : -2000;
+  const { isVertical, isHorizontal, verticalMultiplier, horizontalMultiplier } =
+    getAnimationConfig(animation);
 
-  const endPosition =
-    type === "StopOut" ? 2000 : type === "InHoldOut" ? 2500 : 3000;
+  const multiplier = isVertical ? verticalMultiplier : horizontalMultiplier;
+  const {
+    start: startPos,
+    end: endPos,
+    stop: stopPos,
+  } = getPositionValues(type, multiplier);
 
-  let translateY: number;
+  const IN_DURATION = 26;
+  const OUT_DURATION = 20;
+  const HOLD_START = IN_DURATION;
+  const OUT_START = durationInFrames - OUT_DURATION;
+  const OUT_END = durationInFrames;
 
-  const stopPosition =
-    type === "InStop" ? 1000 : type === "InHoldOut" ? 0 : -1000;
+  let translateValue: number;
 
   if (frame < HOLD_START) {
-    translateY = interpolate(
-      frame,
-      [0, HOLD_START],
-      [startPosition, stopPosition],
-      {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-        easing: Easing.out(Easing.cubic),
-      },
-    );
+    translateValue = interpolate(frame, [0, HOLD_START], [startPos, stopPos], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    });
   } else if (frame < OUT_START) {
-    translateY = stopPosition;
+    translateValue = stopPos;
   } else {
-    translateY = interpolate(
+    translateValue = interpolate(
       frame,
       [OUT_START, OUT_END],
-      [stopPosition, endPosition],
+      [stopPos, endPos],
       {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
@@ -57,13 +102,13 @@ export const SingleImageSlide = ({
     );
   }
 
-  // VINKLING/ROTASJON
+  const maxPosition = Math.max(Math.abs(startPos), Math.abs(endPos));
 
-  const maxPosition = Math.max(Math.abs(startPosition), Math.abs(endPosition));
-
-  const rotateX =
+  // ✨ Bruk rotateX for vertikal, rotateY for horisontal
+  const rotateAxis = isVertical ? "rotateX" : "rotateY";
+  const rotateValue =
     interpolate(
-      Math.abs(translateY),
+      Math.abs(translateValue),
       [
         0,
         maxPosition * 0.1,
@@ -79,10 +124,12 @@ export const SingleImageSlide = ({
         extrapolateRight: "clamp",
         easing: Easing.out(Easing.cubic),
       },
-    ) * Math.sign(translateY);
+    ) *
+    Math.sign(translateValue) *
+    (isVertical ? 1 : -1);
 
   const scale = interpolate(
-    Math.abs(translateY),
+    Math.abs(translateValue),
     [
       0,
       maxPosition * 0.15,
@@ -96,7 +143,7 @@ export const SingleImageSlide = ({
   );
 
   const blur = interpolate(
-    Math.abs(translateY),
+    Math.abs(translateValue),
     [
       0,
       maxPosition * 0.15,
@@ -114,7 +161,7 @@ export const SingleImageSlide = ({
   );
 
   const translateZ = interpolate(
-    Math.abs(translateY),
+    Math.abs(translateValue),
     [0, maxPosition],
     [0, -500],
     {
@@ -125,11 +172,17 @@ export const SingleImageSlide = ({
   );
 
   const zIndex = Math.round(
-    interpolate(Math.abs(translateY), [0, endPosition], [100, 0], {
+    interpolate(Math.abs(translateValue), [0, Math.abs(endPos)], [100, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     }),
   );
+
+  // ✨ Bytt translateY/translateX basert på retning
+  const translateAxis = isVertical ? "Y" : "X";
+  const transformStyle = isVertical
+    ? `translate${translateAxis}(${translateValue}px) translateZ(${translateZ}px) ${rotateAxis}(${rotateValue}deg) scale(${scale})`
+    : `translate${translateAxis}(${translateValue}px) translateZ(${translateZ}px) ${rotateAxis}(${rotateValue}deg) scale(${scale})`;
 
   return (
     <div
@@ -147,20 +200,17 @@ export const SingleImageSlide = ({
       }}
     >
       <AnimatedImage
-        style="Clean"
+        style={imageStyle}
         src={imagePath}
         format={format}
         cssStyle={{
-          width: format === "4:5" ? "80%" : "100%",
+          width: format === "4:5" || isHorizontal ? "80%" : "100%",
           filter: `blur(${blur}px)`,
-          transform: `
-          translateY(${translateY}px) 
-          translateZ(${translateZ}px) 
-          rotateX(${rotateX}deg) 
-          scale(${scale})
-        `,
+          transform: transformStyle,
           transformStyle: "preserve-3d",
         }}
+        credits={credits}
+        alignment={alignment}
       />
     </div>
   );

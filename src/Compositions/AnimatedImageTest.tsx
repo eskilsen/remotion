@@ -14,7 +14,13 @@ export const AnimatedImageTest = () => {
           alignItems: "center",
         }}
       >
-        <AnimatedImage style="Clean" format="1:1" src={trump} />
+        <AnimatedImage
+          credits="Eskil Hognestad"
+          style="Digital"
+          format="4:5"
+          src={trump}
+          alignment="Center"
+        />
       </div>
     </AbsoluteFill>
   );

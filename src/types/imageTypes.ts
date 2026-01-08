@@ -5,4 +5,4 @@ export type ImageAlignment =
   | "Center-left"
   | "Center"
   | "Center-right"
-  | "Right"; // TODO
+  | "Right";

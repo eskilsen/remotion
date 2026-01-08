@@ -10,7 +10,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ImageCarouselTest"
         component={PhotoCarouselTest}
-        durationInFrames={70}
+        durationInFrames={85}
         fps={25}
         width={1080}
         height={1920}

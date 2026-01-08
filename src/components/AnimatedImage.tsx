@@ -1,8 +1,13 @@
 import { Img, staticFile } from "remotion";
 import { CSSProperties } from "react";
-import { ImageAspectRatio, ImageStyle } from "../types/imageTypes";
+import {
+  ImageAlignment,
+  ImageAspectRatio,
+  ImageStyle,
+} from "../types/imageTypes";
 import { NoiseOverlay } from "../utils/NoiseOverlay";
 import { DigitalPixelOverlay } from "../utils/DigitalPixelOverlay";
+import { VignetteOverlay } from "../utils/VignetteOverlay";
 
 export interface AnimatedImageProps {
   src: string;
@@ -10,6 +15,8 @@ export interface AnimatedImageProps {
   cssStyle?: CSSProperties;
   style: ImageStyle;
   usedAsBackground?: boolean;
+  credits?: string;
+  alignment: ImageAlignment;
 }
 
 export const AnimatedImage = ({
@@ -18,6 +25,8 @@ export const AnimatedImage = ({
   style,
   cssStyle,
   usedAsBackground,
+  credits,
+  alignment,
 }: AnimatedImageProps) => {
   const aspectMap = {
     "1:1": 1,
@@ -26,6 +35,14 @@ export const AnimatedImage = ({
   };
 
   const aspect = aspectMap[format];
+
+  const alignmentMap: Record<ImageAlignment, string> = {
+    Left: "left center",
+    "Center-left": "25% center",
+    Center: "center center",
+    "Center-right": "75% center",
+    Right: "right center",
+  };
 
   const STYLE_PRESETS: Record<ImageStyle, CSSProperties> = {
     Analog: {
@@ -62,36 +79,45 @@ export const AnimatedImage = ({
     width: "100%",
     height: "100%",
     objectFit: "cover",
-    objectPosition: "center center",
+    objectPosition: alignmentMap[alignment],
     filter: filterChain,
-  };
-
-  const VignetteOverlay = () => {
-    return (
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          background: `
-          radial-gradient(
-            ellipse at center,
-            transparent 50%,
-            rgba(101, 67, 33, 0.5) 100%
-          )
-        `,
-          pointerEvents: "none",
-        }}
-      />
-    );
   };
 
   const imageSrc =
     typeof src === "string" && src.startsWith("images/")
       ? staticFile(src)
       : src;
+
+  const CreditsOverlay = () => {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          top: 20,
+          right: 10,
+          height: "100%",
+          display: "flex",
+          alignItems: "flex-start",
+          pointerEvents: "none",
+          zIndex: 10,
+        }}
+      >
+        <div
+          style={{
+            writingMode: "vertical-rl",
+
+            fontSize: "20px",
+            fontWeight: "500",
+            letterSpacing: "2px",
+            color: "rgba(255, 255, 255, 0.8)",
+            fontFamily: "VG Sans Variable",
+          }}
+        >
+          {credits}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div style={containerStyle}>
@@ -107,6 +133,7 @@ export const AnimatedImage = ({
           <DigitalPixelOverlay />
         </>
       )}
+      {credits && !usedAsBackground && <CreditsOverlay />}
     </div>
   );
 };

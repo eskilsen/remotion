@@ -1,8 +1,10 @@
 // DigitalPixelOverlay.tsx
+import { useVideoConfig } from "remotion";
+
 export const DigitalPixelOverlay = () => {
-  const pixelSize = 3;
-  const cols = Math.ceil(150 / pixelSize);
-  const rows = Math.ceil(150 / pixelSize);
+  const { width, height } = useVideoConfig();
+  const gridSize = 20;
+  const lineWidth = 1;
 
   return (
     <svg
@@ -14,37 +16,59 @@ export const DigitalPixelOverlay = () => {
         height: "100%",
         pointerEvents: "none",
         mixBlendMode: "overlay",
-        opacity: 0.2,
       }}
-      viewBox={`0 0 ${cols * pixelSize} ${rows * pixelSize}`}
-      preserveAspectRatio="none"
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="xMidYMid slice"
     >
       <defs>
         <pattern
-          id="pixels"
+          id="grid"
           x="0"
           y="0"
-          width={pixelSize}
-          height={pixelSize}
+          width={gridSize}
+          height={gridSize}
           patternUnits="userSpaceOnUse"
         >
-          <rect
-            x="0"
-            y="0"
-            width={pixelSize}
-            height={pixelSize}
-            fill="rgba(100, 150, 200, 1)"
+          {/* Vertikal linje */}
+          <line
+            x1="0"
+            y1="0"
+            x2="0"
+            y2={gridSize}
+            stroke="rgba(255, 255, 255, 0.8)"
+            strokeWidth={lineWidth}
           />
-          <rect
-            x="1"
-            y="1"
-            width={pixelSize - 2}
-            height={pixelSize - 2}
-            fill="rgba(50, 100, 150, 1)"
+          {/* Horisontal linje */}
+          <line
+            x1="0"
+            y1="0"
+            x2={gridSize}
+            y2="0"
+            stroke="rgba(255, 255, 255, 0.8)"
+            strokeWidth={lineWidth}
           />
         </pattern>
+
+        {/* ✨ Radial gradient vignette mask */}
+        <radialGradient id="vignetteGradient">
+          <stop offset="0%" stopColor="white" stopOpacity="0.1" />
+          <stop offset="40%" stopColor="white" stopOpacity="0.3" />
+          <stop offset="70%" stopColor="white" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="white" stopOpacity="1" />
+        </radialGradient>
+
+        <mask id="vignetteMask">
+          <rect width={width} height={height} fill="url(#vignetteGradient)" />
+        </mask>
       </defs>
-      <rect width="100%" height="100%" fill="url(#pixels)" />
+
+      {/* ✨ Grid med vignette mask */}
+      <rect
+        width={width}
+        height={height}
+        fill="url(#grid)"
+        mask="url(#vignetteMask)"
+      />
     </svg>
   );
 };

@@ -1,11 +1,21 @@
-import { AbsoluteFill, Sequence, useCurrentFrame, interpolate } from "remotion";
+import {
+  AbsoluteFill,
+  Sequence,
+  useCurrentFrame,
+  interpolate,
+  useVideoConfig,
+} from "remotion";
 import { SingleImageSlide } from "./SingleImageSlide";
 
 import { vgTheme } from "../config/theme";
-import { ImageAspectRatio, ImageStyle } from "../types/imageTypes";
+import {
+  ImageAlignment,
+  ImageAspectRatio,
+  ImageStyle,
+} from "../types/imageTypes";
 
 type SlideType = "InStop" | "InHoldOut" | "StopOut";
-type AnimationStyle =
+export type AnimationStyle =
   | "From right"
   | "From left"
   | "From top"
@@ -33,16 +43,21 @@ interface PhotoCarouselProps {
   backgroundColor: BackgroundColor;
   format: ImageAspectRatio;
   image: string;
-  style?: ImageStyle; // TODO
+  style: ImageStyle;
   animation?: AnimationStyle; // TODO
   verticalAlignment?: VerticalAlignmentStyle; // TODO
   credits?: string; // TODO
+  alignment: ImageAlignment;
 }
 
 export const PhotoCarousel = ({
   backgroundColor,
   format,
   image,
+  style,
+  alignment,
+  animation = "From top",
+  credits,
 }: PhotoCarouselProps) => {
   const getBgColorValue = (color: BackgroundColor) => {
     switch (color) {
@@ -76,18 +91,18 @@ export const PhotoCarousel = ({
   ];
 
   const frame = useCurrentFrame();
+  const videoConfig = useVideoConfig();
 
-  const OUT_END = 66;
-  const totalDuration = OUT_END;
+  const totalDuration = videoConfig.durationInFrames;
 
-  const backgroundFadeIn = interpolate(frame, [0, 20], [0, 1], {
+  const backgroundFadeIn = interpolate(frame, [0, 15], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   const backgroundFadeOut = interpolate(
     frame,
-    [totalDuration - 3, totalDuration],
+    [totalDuration - 10, totalDuration],
     [1, 0],
     {
       extrapolateLeft: "clamp",
@@ -112,8 +127,12 @@ export const PhotoCarousel = ({
           <Sequence key={index} durationInFrames={totalDuration}>
             <SingleImageSlide
               format={format}
+              alignment={alignment}
               imagePath={slide.image}
               type={slide.type}
+              imageStyle={style}
+              credits={credits}
+              animation={animation}
             />
           </Sequence>
         );

@@ -1,5 +1,6 @@
 import { AbsoluteFill } from "remotion";
 import { AnimatedImage } from "../components/AnimatedImage";
+import trump from "../assets/images/Photo_02.png";
 
 export const AnimatedImageTest = () => {
   return (
@@ -13,7 +14,7 @@ export const AnimatedImageTest = () => {
           alignItems: "center",
         }}
       >
-        <AnimatedImage style="Digital" format="4:5" src="images/Photo_02.png" />
+        <AnimatedImage style="Clean" format="1:1" src={trump} />
       </div>
     </AbsoluteFill>
   );

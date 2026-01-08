@@ -1,6 +1,6 @@
 import { Img, staticFile } from "remotion";
 import { CSSProperties } from "react";
-import { ImageAspectRatio, ImageStyle } from "../../public/types/imageTypes";
+import { ImageAspectRatio, ImageStyle } from "../types/imageTypes";
 import { NoiseOverlay } from "../utils/NoiseOverlay";
 import { DigitalPixelOverlay } from "../utils/DigitalPixelOverlay";
 
@@ -41,6 +41,7 @@ export const AnimatedImage = ({
   };
 
   const stylePreset = STYLE_PRESETS[style];
+
   const blurFilter = usedAsBackground ? "blur(25px)" : "none";
   const filterChain = stylePreset.filter
     ? `${stylePreset.filter} ${blurFilter}`
@@ -87,9 +88,14 @@ export const AnimatedImage = ({
     );
   };
 
+  const imageSrc =
+    typeof src === "string" && src.startsWith("images/")
+      ? staticFile(src)
+      : src;
+
   return (
     <div style={containerStyle}>
-      <Img src={staticFile(src)} style={imageStyle} />
+      <Img src={imageSrc} style={imageStyle} />
       {style === "Analog" && (
         <>
           <NoiseOverlay />

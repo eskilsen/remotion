@@ -1,6 +1,6 @@
 import { useCurrentFrame, interpolate, Easing } from "remotion";
 import { AnimatedImage } from "./AnimatedImage";
-import { ImageAspectRatio } from "../../public/types/imageTypes";
+import { ImageAspectRatio } from "../types/imageTypes";
 
 type SingleImageSlideProps = {
   imagePath: string;
@@ -20,7 +20,6 @@ export const SingleImageSlide = ({
   const OUT_START = HOLD_END + 5;
   const OUT_END = OUT_START + 20;
 
-  // AVSTAND MELLOM BILDENE (startposisjoner)
   const startPosition =
     type === "StopOut" ? -3000 : type === "InHoldOut" ? -2500 : -2000;
 
@@ -29,9 +28,8 @@ export const SingleImageSlide = ({
 
   let translateY: number;
 
-  // AVSTAND I HOLD-POSISJON
   const stopPosition =
-    type === "InStop" ? 1000 : type === "InHoldOut" ? 0 : -1000; // Denne endret jeg nå til å ikke være lik 1000 (eller -1000) hva er grunnen til at når det var likt så var forskjellene så store? tror det var snakk om minst 100px
+    type === "InStop" ? 1000 : type === "InHoldOut" ? 0 : -1000;
 
   if (frame < HOLD_START) {
     translateY = interpolate(
@@ -62,21 +60,24 @@ export const SingleImageSlide = ({
   // VINKLING/ROTASJON
 
   const maxPosition = Math.max(Math.abs(startPosition), Math.abs(endPosition));
+
   const rotateX =
     interpolate(
       Math.abs(translateY),
       [
         0,
-        maxPosition * 0.15,
-        maxPosition * 0.35,
-        maxPosition * 0.55,
+        maxPosition * 0.1,
+        maxPosition * 0.25,
+        maxPosition * 0.4,
+        maxPosition * 0.6,
+        maxPosition * 0.8,
         maxPosition,
       ],
-      [0, 25, 50, 85, 120],
+      [0, 15, 40, 65, 100, 135, 160],
       {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
-        easing: Easing.sin,
+        easing: Easing.out(Easing.cubic),
       },
     ) * Math.sign(translateY);
 

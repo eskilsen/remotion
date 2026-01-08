@@ -1,9 +1,10 @@
-import { Img, staticFile } from "remotion";
+import { Img } from "remotion";
+import grainSvg from "../assets/svg/grain_v06.svg";
 
 export const NoiseOverlay = () => {
   return (
     <Img
-      src={staticFile("images/grain_v06.svg")}
+      src={grainSvg}
       style={{
         position: "absolute",
         top: 0,

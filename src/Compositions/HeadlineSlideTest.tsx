@@ -5,8 +5,8 @@ export const HeadlineSlideTest = () => {
     <HeadlineSlide
       text="VG [avslører] hva som skjer i Norge "
       text_size="Small"
-      color_combination="Black/White"
-      placement="Center-Bottom"
+      color_combination="White/Transparent"
+      placement="Center-Top"
       animation="Animate in and out"
     />
   );

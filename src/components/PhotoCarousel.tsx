@@ -2,7 +2,7 @@ import { AbsoluteFill, Sequence, useCurrentFrame, interpolate } from "remotion";
 import { SingleImageSlide } from "./SingleImageSlide";
 
 import { vgTheme } from "../config/theme";
-import { ImageAspectRatio, ImageStyle } from "../../public/types/imageTypes";
+import { ImageAspectRatio, ImageStyle } from "../types/imageTypes";
 
 type SlideType = "InStop" | "InHoldOut" | "StopOut";
 type AnimationStyle =

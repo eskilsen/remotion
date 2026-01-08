@@ -1,5 +1,6 @@
 import { useCurrentFrame, interpolate, Easing } from "remotion";
-import { AnimatedImage, ImageAspectRatio } from "./AnimatedImage";
+import { AnimatedImage } from "./AnimatedImage";
+import { ImageAspectRatio } from "../../public/types/imageTypes";
 
 type SingleImageSlideProps = {
   imagePath: string;
@@ -145,6 +146,7 @@ export const SingleImageSlide = ({
       }}
     >
       <AnimatedImage
+        style="Clean"
         src={imagePath}
         format={format}
         cssStyle={{

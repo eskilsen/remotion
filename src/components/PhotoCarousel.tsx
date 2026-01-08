@@ -1,7 +1,8 @@
 import { AbsoluteFill, Sequence, useCurrentFrame, interpolate } from "remotion";
 import { SingleImageSlide } from "./SingleImageSlide";
-import { ImageAspectRatio, ImageStyle } from "./AnimatedImage";
+
 import { vgTheme } from "../config/theme";
+import { ImageAspectRatio, ImageStyle } from "../../public/types/imageTypes";
 
 type SlideType = "InStop" | "InHoldOut" | "StopOut";
 type AnimationStyle =
@@ -98,7 +99,7 @@ export const PhotoCarousel = ({
 
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ backgroundColor: vgTheme.gray }} />
+      <AbsoluteFill style={{ backgroundColor: "transparent" }} />
       <AbsoluteFill
         style={{
           backgroundColor: getBgColorValue(backgroundColor),

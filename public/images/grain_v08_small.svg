@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22.76 19.89">
+  <defs>
+    <style>
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9 {
+        fill: #231f20;
+      }
+
+      .cls-2 {
+        opacity: .6;
+      }
+
+      .cls-3 {
+        opacity: .4;
+      }
+
+      .cls-4 {
+        opacity: .45;
+      }
+
+      .cls-5 {
+        opacity: .7;
+      }
+
+      .cls-6 {
+        opacity: .75;
+      }
+
+      .cls-7 {
+        opacity: .9;
+      }
+
+      .cls-8 {
+        opacity: .25;
+      }
+
+      .cls-9 {
+        opacity: .2;
+      }
+    </style>
+  </defs>
+  <circle class="cls-6" cx="2.89" cy="1.19" r="1.19"/>
+  <circle class="cls-8" cx="6.29" cy="1.19" r="1.19"/>
+  <circle class="cls-4" cx="4.59" cy="3.69" r="1.19"/>
+  <circle class="cls-4" cx="7.99" cy="3.69" r="1.19"/>
+  <circle class="cls-1" cx="9.68" cy="1.19" r="1.19"/>
+  <circle class="cls-2" cx="13.08" cy="1.19" r="1.19"/>
+  <circle class="cls-2" cx="11.38" cy="3.69" r="1.19"/>
+  <circle class="cls-1" cx="14.78" cy="3.69" r="1.19"/>
+  <circle class="cls-9" cx="16.48" cy="1.19" r="1.19"/>
+  <circle class="cls-3" cx="19.87" cy="1.19" r="1.19"/>
+  <circle class="cls-3" cx="18.17" cy="3.69" r="1.19"/>
+  <circle class="cls-1" cx="21.57" cy="3.69" r="1.19"/>
+  <circle class="cls-1" cx="2.89" cy="6.19" r="1.19"/>
+  <circle class="cls-1" cx="6.29" cy="6.19" r="1.19"/>
+  <circle class="cls-1" cx="4.59" cy="8.7" r="1.19"/>
+  <circle class="cls-2" cx="7.99" cy="8.7" r="1.19"/>
+  <circle class="cls-2" cx="9.68" cy="6.19" r="1.19"/>
+  <circle class="cls-1" cx="13.08" cy="6.19" r="1.19"/>
+  <circle class="cls-7" cx="11.38" cy="8.7" r="1.19"/>
+  <circle class="cls-2" cx="14.78" cy="8.7" r="1.19"/>
+  <circle class="cls-1" cx="16.48" cy="6.19" r="1.19"/>
+  <circle class="cls-1" cx="19.87" cy="6.19" r="1.19"/>
+  <circle class="cls-7" cx="18.17" cy="8.7" r="1.19"/>
+  <circle class="cls-3" cx="21.57" cy="8.7" r="1.19"/>
+  <circle class="cls-4" cx="2.89" cy="11.2" r="1.19"/>
+  <circle class="cls-1" cx="6.29" cy="11.2" r="1.19"/>
+  <circle class="cls-5" cx="4.59" cy="13.7" r="1.19"/>
+  <circle class="cls-1" cx="7.99" cy="13.7" r="1.19"/>
+  <circle class="cls-2" cx="9.68" cy="11.2" r="1.19"/>
+  <circle class="cls-1" cx="13.08" cy="11.2" r="1.19"/>
+  <circle class="cls-5" cx="11.38" cy="13.7" r="1.19"/>
+  <circle class="cls-7" cx="14.78" cy="13.7" r="1.19"/>
+  <circle class="cls-7" cx="16.48" cy="11.2" r="1.19"/>
+  <circle class="cls-1" cx="19.87" cy="11.2" r="1.19"/>
+  <circle class="cls-3" cx="18.17" cy="13.7" r="1.19"/>
+  <circle class="cls-2" cx="21.57" cy="13.7" r="1.19"/>
+  <circle class="cls-3" cx="2.89" cy="16.2" r="1.19"/>
+  <circle class="cls-7" cx="6.29" cy="16.2" r="1.19"/>
+  <circle class="cls-1" cx="4.59" cy="18.7" r="1.19"/>
+  <circle class="cls-2" cx="7.99" cy="18.7" r="1.19"/>
+  <circle class="cls-5" cx="9.68" cy="16.2" r="1.19"/>
+  <circle class="cls-1" cx="13.08" cy="16.2" r="1.19"/>
+  <circle class="cls-1" cx="11.38" cy="18.7" r="1.19"/>
+  <circle class="cls-2" cx="14.78" cy="18.7" r="1.19"/>
+  <circle class="cls-7" cx="16.48" cy="16.2" r="1.19"/>
+  <circle class="cls-7" cx="19.87" cy="16.2" r="1.19"/>
+  <circle class="cls-1" cx="18.17" cy="18.7" r="1.19"/>
+  <circle class="cls-1" cx="21.57" cy="18.7" r="1.19"/>
+  <circle class="cls-3" cx="1.19" cy="3.69" r="1.19"/>
+  <circle class="cls-2" cx="1.19" cy="8.7" r="1.19"/>
+  <circle class="cls-1" cx="1.19" cy="13.7" r="1.19"/>
+  <circle class="cls-3" cx="1.19" cy="18.7" r="1.19"/>
+</svg>

@@ -16,7 +16,7 @@ export const AnimatedImageTest = () => {
       >
         <AnimatedImage
           credits="Eskil Hognestad"
-          style="Digital"
+          style="Analog"
           format="4:5"
           src={trump}
           alignment="Center"

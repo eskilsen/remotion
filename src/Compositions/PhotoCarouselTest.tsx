@@ -5,12 +5,12 @@ export const PhotoCarouselTest = () => {
   return (
     <PhotoCarousel
       credits="Eskil Hognestad"
-      format={"4:5"}
+      format={"1:1"}
       image={trump}
       backgroundColor="Black"
-      style="Clean"
+      style="Digital"
       alignment="Center"
-      animation="From left"
+      animation="From right"
     />
   );
 };

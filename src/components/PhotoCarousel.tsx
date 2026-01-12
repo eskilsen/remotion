@@ -44,9 +44,9 @@ interface PhotoCarouselProps {
   format: ImageAspectRatio;
   image: string;
   style: ImageStyle;
-  animation?: AnimationStyle; // TODO
+  animation?: AnimationStyle;
   verticalAlignment?: VerticalAlignmentStyle; // TODO
-  credits?: string; // TODO
+  credits?: string;
   alignment: ImageAlignment;
 }
 

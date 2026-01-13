@@ -7,4 +7,5 @@ export const vgTheme = {
   gray: "#686666",
   red: "#DE0000",
   darkRed: "#810000",
+  darkerRed: "#320909",
 };

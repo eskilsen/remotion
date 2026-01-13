@@ -10,6 +10,7 @@ import {
   AnimatedTextWithBox,
 } from "./AnimatedTextForA";
 import { vgTheme } from "../../config/theme";
+import { CSSProperties } from "react";
 
 type VerticalPosition =
   | "center"
@@ -24,15 +25,17 @@ export type AnimationVariants =
   | "Animate out"
   | "None";
 
-interface SuperNameProps {
+export interface SuperNameProps {
   name: string;
   title: string;
   placement?: VerticalPosition;
   animation?: AnimationVariants;
 }
 
-const getPositionStyles = (position: VerticalPosition): React.CSSProperties => {
-  const positions: Record<VerticalPosition, React.CSSProperties> = {
+export const getPositionStyles = (
+  position: VerticalPosition,
+): CSSProperties => {
+  const positions: Record<VerticalPosition, CSSProperties> = {
     center: {
       top: "50%",
       transform: "translateY(-50%)",
